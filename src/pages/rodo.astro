@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Klauzula RODO · Położna dla Ciebie" description="Klauzula informacyjna dotycząca przetwarzania danych osobowych.">
+  <PageHero eyebrow="Dokumenty" title="Klauzula informacyjna (RODO)" />
+
+  <section class="container-x py-12 sm:py-16 max-w-2xl">
+    <div class="prose-article">
+      <p>
+        Administratorem danych osobowych jest {site.company.name}, {site.company.seat},
+        NIP: {site.company.nip}. Kontakt: <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <h2>Cel przetwarzania</h2>
+      <p>
+        Dokumentacja medyczna z zakresu położnictwa, doradztwa laktacyjnego, szkoły rodzenia,
+        warsztatów i instruktaży, a także kontakt z pacjentką i umawianie wizyt.
+      </p>
+      <h2>Okres przechowywania danych</h2>
+      <p>
+        Dane przechowywane są do zakończenia działalności gospodarczej, a następnie w zakresie
+        niezbędnym do ewentualnego dochodzenia roszczeń.
+      </p>
+      <h2>Podanie danych</h2>
+      <p>Podanie danych jest dobrowolne, ale niezbędne do skorzystania z usług.</p>
+      <h2>Prawa pacjentki</h2>
+      <ul>
+        <li>dostęp do danych,</li>
+        <li>sprostowanie danych,</li>
+        <li>usunięcie danych,</li>
+        <li>ograniczenie przetwarzania,</li>
+        <li>sprzeciw wobec przetwarzania,</li>
+        <li>przenoszenie danych,</li>
+        <li>cofnięcie zgody w dowolnym momencie.</li>
+      </ul>
+      <h2>Udostępnianie danych</h2>
+      <p>Dane udostępniane są wyłącznie instytucjom upoważnionym na mocy przepisów prawa.</p>
+      <h2>Profilowanie</h2>
+      <p>Dane mogą być profilowane, jednak bez automatycznego podejmowania decyzji.</p>
+      <p class="text-sm opacity-70">
+        Podstawa prawna: Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

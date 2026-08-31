@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+import annaPhoto from "../assets/team/anna-plaskota-gladosz.jpg";
+
+const kursy = [
+  "Szczepienia noworodków",
+  "EKG",
+  "Pielęgniarstwo rodzinne",
+  "Przeciwdziałanie przemocy",
+  "Laktacja",
+  "Resuscytacja",
+  "Leczenie ran",
+];
+
+const certyfikaty = [
+  "Cytologia",
+  "Pierwsza pomoc pediatryczna",
+  "Uśmierzanie bólu porodowego metodą TENS",
+  "Pierwsza pomoc przedlekarska",
+];
+---
+
+<BaseLayout
+  title="O mnie · Położna dla Ciebie"
+  description="Anna Plaskota-Gładosz - magister położnictwa, Certyfikowany Doradca Laktacyjny. Doświadczenie, kursy i certyfikaty."
+>
+  <PageHero
+    eyebrow="Poznaj mnie"
+    title="Anna Plaskota-Gładosz"
+    subtitle="mgr położnictwa, specjalistka pielęgniarstwa ginekologiczno-położniczego, Certyfikowany Doradca Laktacyjny"
+  />
+
+  <section class="container-x py-14 sm:py-16">
+    <div class="grid lg:grid-cols-3 gap-10 items-start">
+      <div class="lg:col-span-1">
+        <div class="rounded-[2rem] overflow-hidden ring-1 ring-salmon-200/60 dark:ring-white/20 max-w-xs mx-auto lg:max-w-none">
+          <Image src={annaPhoto} alt="Anna Plaskota-Gładosz" class="block w-full h-auto object-cover" />
+        </div>
+      </div>
+      <div class="lg:col-span-2 text-center lg:text-left">
+        <p class="prose-article text-salmon-900/80 dark:text-navy-200 leading-relaxed">
+          Jestem położną i Certyfikowanym Doradcą Laktacyjnym. Swoje doświadczenie zdobywałam w lubelskich
+          szpitalach, warszawskim żłobku, Szpitalu Specjalistycznym Pro-Familia w Rzeszowie, Szpitalu
+          w Staszowie, Copernicusie - Szpitalu Wojewódzkim w Gdańsku, w Gdyni pracując jako położna
+          środowiskowa. Jestem również V-ce Prezesem w Fundacji Medi3, gdzie odpowiadam za kompleksową
+          opiekę kobiet.
+        </p>
+        <p class="mt-4 text-salmon-900/80 dark:text-navy-200 leading-relaxed">
+          Edukację i profilaktykę stawiam na pierwszym miejscu. Wspieram karmienie naturalne i towarzyszę
+          w odnajdywaniu niezawodnego instynktu macierzyńskiego. Marzę o utworzeniu domu narodzin
+          z kompleksową opieką okołoporodową.
+        </p>
+        <p class="mt-4 font-serif text-xl text-salmon-800 dark:text-white/80 italic">
+          "Jeśli chcesz dobrze przygotować się do nowej roli życiowej, zapraszam Cię do wspólnej drogi.
+          Będzie mi miło towarzyszyć Ci w tym wyjątkowym czasie."
+        </p>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-6">
+          <div id="kursy" class="rounded-3xl border border-salmon-100 bg-white dark:border-white/10 dark:bg-white/5 p-6 text-left">
+            <h3 class="font-serif text-lg text-salmon-800 dark:text-white/80">Kursy</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-salmon-800/75 dark:text-navy-300">
+              {kursy.map((k) => <li>• {k}</li>)}
+            </ul>
+          </div>
+          <div id="certyfikaty" class="rounded-3xl border border-salmon-100 bg-white dark:border-white/10 dark:bg-white/5 p-6 text-left">
+            <h3 class="font-serif text-lg text-salmon-800 dark:text-white/80">Certyfikaty</h3>
+            <ul class="mt-3 space-y-1.5 text-sm text-salmon-800/75 dark:text-navy-300">
+              {certyfikaty.map((c) => <li>• {c}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container-x pb-16 sm:pb-20">
+    <div class="relative overflow-hidden rounded-[2.5rem] cta-gradient px-6 py-12 sm:px-14 sm:py-20 text-white dark:text-white/80">
+      <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+      <div class="absolute -left-16 -bottom-24 h-80 w-80 rounded-full bg-white/5 blur-3xl"></div>
+      <div class="relative max-w-3xl mx-auto text-center">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-tight leading-tight">Chcesz się umówić?</h2>
+        <p class="mt-4 text-white/85 dark:text-white/50 text-base sm:text-lg">Zadzwoń lub napisz - odpowiem najszybciej jak to możliwe.</p>
+        <div class="mt-7 sm:mt-8 flex flex-wrap justify-center gap-3">
+          <a href={`tel:${site.phoneTel}`} class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-salmon-700 px-6 py-3 text-sm font-medium hover:bg-cream-50 transition w-full sm:w-auto dark:bg-white/15 dark:text-white/70 dark:hover:bg-white/25">
+            {site.phone}
+          </a>
+          <a href={url("/kontakt")} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-medium hover:bg-white/10 transition w-full sm:w-auto dark:border-white/20 dark:text-white/60">
+            Formularz kontaktowy
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

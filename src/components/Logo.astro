@@ -1,0 +1,16 @@
+---
+import { url } from "../utils/url";
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+<a href={url("/")} class={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Położna dla Ciebie - strona główna">
+  <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-heart text-white shrink-0">
+    <svg viewBox="0 0 24 24" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z"/></svg>
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class="font-serif text-xl tracking-tight
+      text-salmon-700 dark:text-white">Położna <span class="text-salmon-500 dark:text-salmon-300/75">dla Ciebie</span></span>
+    <span class="text-[10px] uppercase tracking-[0.18em]
+      text-salmon-700/60 dark:text-navy-300">Anna Plaskota-Gładosz</span>
+  </span>
+</a>

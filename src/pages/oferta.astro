@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import NfzBadge from "../components/NfzBadge.astro";
+import { getEntry } from "astro:content";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+
+const data = await getEntry("cennik", "uslugi");
+const { kategorie } = data.data;
+---
+
+<BaseLayout
+  title="Oferta i cennik · Położna dla Ciebie"
+  description="Cennik usług: szkoła rodzenia, porada laktacyjna, zapis KTG, masaż w ciąży, wypożyczalnia laktatorów. Mielec."
+>
+  <PageHero
+    eyebrow="Usługi i ceny"
+    title="Oferta i cennik"
+    subtitle="Poniżej aktualne ceny usług. Szkoła rodzenia realizowana z Fundacją Medi3 jest refundowana przez NFZ."
+  />
+
+  <section class="container-x py-12 sm:py-14 max-w-3xl">
+    <div class="space-y-10">
+      {kategorie.map((kat) => (
+        <div>
+          <h2 class="font-serif text-2xl text-salmon-800 dark:text-white/80 tracking-tight mb-1 text-center md:text-left">{kat.nazwa}</h2>
+          <div class="mt-4 rounded-3xl overflow-hidden border bg-white border-salmon-100 dark:border-white/10 dark:bg-white/5">
+            <ul class="divide-y divide-salmon-100 dark:divide-white/10">
+              {kat.pozycje.map((p) => (
+                <li class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 px-5 sm:px-6 py-4 hover:bg-salmon-50 dark:hover:bg-white/5 transition group text-center sm:text-left">
+                  <div>
+                    <span class="text-salmon-800 dark:text-navy-100">{p.name}</span>
+                    {p.note && <p class="text-xs text-salmon-800/50 dark:text-navy-400 mt-0.5">{p.note}</p>}
+                  </div>
+                  <div class="flex items-center justify-center sm:justify-end gap-3 shrink-0">
+                    {p.nfz && <NfzBadge />}
+                    {typeof p.price === "number" ? (
+                      <span class="font-serif text-lg sm:text-xl text-salmon-400 tabular-nums">{p.price} zł</span>
+                    ) : p.price === "bezpłatnie" ? (
+                      <span class="text-xs text-green-600 dark:text-green-400 font-medium">bezpłatnie</span>
+                    ) : (
+                      <span class="font-serif text-lg sm:text-xl text-salmon-400">{p.price}</span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-center md:text-left">
+      <p class="text-sm text-salmon-800/60 dark:text-navy-400">
+        W razie pytań zadzwoń: <a href={`tel:${site.phoneTel}`} class="text-salmon-600 hover:text-salmon-700 underline underline-offset-4 transition">{site.phone}</a>
+      </p>
+      <p class="text-xs text-salmon-800/50 dark:text-navy-400">
+        Nr konta ({site.bank.bankName}): {site.bank.number}
+      </p>
+    </div>
+  </section>
+
+  <!-- Bony podarunkowe -->
+  <section class="container-x pb-4">
+    <div class="rounded-[2rem] border border-salmon-100 bg-white dark:border-white/10 dark:bg-white/5 p-6 sm:p-10 grid md:grid-cols-3 gap-6 items-center text-center md:text-left">
+      <div class="md:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-salmon-700/70 dark:text-salmon-300/70">Prezent</p>
+        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-salmon-800 dark:text-white/80 tracking-tight">Bon podarunkowy</h2>
+        <p class="mt-3 text-salmon-800/75 dark:text-navy-300">
+          Bon na określoną kwotę lub na konkretną usługę - np. poradę laktacyjną, kurs szkoły rodzenia
+          czy masaż dla kobiet w ciąży. Świetny pomysł na prezent dla bliskich.
+        </p>
+      </div>
+      <div class="flex justify-center md:justify-end">
+        <a href={`tel:${site.phoneTel}`} class="btn-primary !py-2.5 !px-5 text-xs">Zapytaj o bon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-16 sm:py-20">
+    <div class="relative overflow-hidden rounded-[2.5rem] cta-gradient px-6 py-12 sm:px-14 sm:py-20 text-white dark:text-white/80">
+      <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"></div>
+      <div class="absolute -left-16 -bottom-24 h-80 w-80 rounded-full bg-white/5 blur-3xl"></div>
+      <div class="relative max-w-3xl mx-auto text-center">
+        <h2 class="font-serif text-3xl sm:text-5xl tracking-tight leading-tight">Pytania o ceny lub NFZ?</h2>
+        <p class="mt-4 text-white/85 dark:text-white/50 text-base sm:text-lg">Chętnie wyjaśnię, co przysługuje bezpłatnie, a co jest odpłatne w Twojej sytuacji.</p>
+        <div class="mt-7 sm:mt-8 flex flex-wrap justify-center gap-3">
+          <a href={`tel:${site.phoneTel}`} class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-salmon-700 px-6 py-3 text-sm font-medium hover:bg-cream-50 transition w-full sm:w-auto dark:bg-white/15 dark:text-white/70 dark:hover:bg-white/25">
+            {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-medium hover:bg-white/10 transition w-full sm:w-auto dark:border-white/20 dark:text-white/60">
+            {site.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
