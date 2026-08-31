@@ -1,11 +1,13 @@
 ---
+import { Image } from "astro:assets";
 import { url } from "../utils/url";
+import logoIcon from "../assets/logo-icon-source.jpg";
 interface Props { class?: string }
 const { class: className = "" } = Astro.props;
 ---
 <a href={url("/")} class={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Położna dla Ciebie - strona główna">
-  <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-heart text-white shrink-0">
-    <svg viewBox="0 0 24 24" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z"/></svg>
+  <span class="inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-salmon-100 dark:ring-white/20">
+    <Image src={logoIcon} alt="" class="h-full w-full object-cover" aria-hidden="true" width={72} height={72} />
   </span>
   <span class="flex flex-col leading-none">
     <span class="font-serif text-xl tracking-tight
