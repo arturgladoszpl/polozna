@@ -58,12 +58,9 @@ const formatPrice = (price: number | string, nfz?: boolean) => {
       ))}
     </div>
 
-    <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-center md:text-left">
+    <div class="mt-8 text-center md:text-left">
       <p class="text-sm text-salmon-800/60 dark:text-navy-400">
         W razie pytań zadzwoń: <a href={`tel:${site.phoneTel}`} class="text-salmon-600 hover:text-salmon-700 underline underline-offset-4 transition">{site.phone}</a>
-      </p>
-      <p class="text-xs text-salmon-800/50 dark:text-navy-400">
-        Nr konta ({site.bank.bankName}): {site.bank.number}
       </p>
     </div>
   </section>

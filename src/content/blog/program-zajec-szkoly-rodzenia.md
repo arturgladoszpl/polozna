@@ -1,13 +1,13 @@
 ---
 title: Program zajęć szkoły rodzenia "Aktywni Rodzice"
-description: Program 8 spotkań prywatnego cyklu szkoły rodzenia w Mielcu, przy ul. Zygmuntowskiej 3.
+description: Program 8 spotkań prywatnego cyklu szkoły rodzenia w Mielcu, przy ul. Wyszyńskiego 4a/7.
 categories: ["Szkoła rodzenia"]
 source: https://polozna.net/program-zajec-szkoly-rodzenia/
 ---
 
 **Zapisy na nową grupę!** Kontakt: 513 692 281.
 
-Cykl szkoły rodzenia tworzy osiem spotkań - zajęcia odbywają się cyklicznie w Mielcu, na ul. Zygmuntowskiej 3, na których poruszamy tematy związane z ciążą, porodem, połogiem oraz opieką nad noworodkiem. Zajęcia prowadzone są przez położną, Certyfikowanego Doradcę Laktacyjnego oraz fizjoterapeutkę pediatryczną i uroginekologiczną.
+Cykl szkoły rodzenia tworzy osiem spotkań - zajęcia odbywają się cyklicznie w Mielcu, na ul. Wyszyńskiego 4a/7, na których poruszamy tematy związane z ciążą, porodem, połogiem oraz opieką nad noworodkiem. Zajęcia prowadzone są przez położną, Certyfikowanego Doradcę Laktacyjnego oraz fizjoterapeutkę pediatryczną i uroginekologiczną.
 
 ## Program cyklu
 
@@ -26,4 +26,4 @@ Wszystkie tematy są propozycjami - program zawsze dostosowujemy do par, które 
 
 Na zajęciach przeprowadzamy mnóstwo ćwiczeń dostosowanych do uczestników, relaksację oraz - w zależności od tematu - praktycznie realizujemy program (instruktaż, zabawa). Po każdych zajęciach rodzice otrzymują materiały reklamowe, upominki oraz skrypt z zajęć, aby w każdej chwili móc wrócić do przekazywanych treści.
 
-Serdecznie zapraszamy! Pełny opis obu wariantów programu (8 i 16 spotkań) oraz FAQ znajdziesz na stronie [Szkoła rodzenia](/szkola-rodzenia).
+Serdecznie zapraszamy! Po szczegóły i zapisy skontaktuj się z nami - patrz [Kontakt](/kontakt).

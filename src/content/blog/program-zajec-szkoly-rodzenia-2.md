@@ -7,7 +7,7 @@ source: https://polozna.net/program-zajec-szkoly-rodzenia-2/
 
 **Zapisy na nową grupę!** Kontakt: fundacja@medi3.pl, tel. 881 489 851.
 
-Szkoła rodzenia obejmuje 16 spotkań odbywających się cyklicznie w Mielcu (ul. Zygmuntowska 3 i ul. Pisarka 16a). Zajęcia prowadzą położne oraz Certyfikowany Doradca Laktacyjny, poruszając tematy związane z ciążą, porodem, połogiem, laktacją i opieką nad noworodkiem.
+Szkoła rodzenia obejmuje 16 spotkań odbywających się cyklicznie w Mielcu (ul. Wyszyńskiego 4a/7 i ul. Pisarka 16a). Zajęcia prowadzą położne oraz Certyfikowany Doradca Laktacyjny, poruszając tematy związane z ciążą, porodem, połogiem, laktacją i opieką nad noworodkiem.
 
 ## Program cyklu (16 spotkań)
 
@@ -34,4 +34,4 @@ Szkoła rodzenia obejmuje 16 spotkań odbywających się cyklicznie w Mielcu (ul
 - Chustonoszenie niemowlęcia
 - Pielęgnacja i rozwój dziecka do 1 roku życia z fizjoterapeutką pediatryczną
 
-Ten cykl realizowany jest we współpracy z Fundacją Medi3 i refundowany przez NFZ. Szczegóły również na stronie [Szkoła rodzenia](/szkola-rodzenia) oraz [medi3.pl](https://medi3.pl).
+Ten cykl realizowany jest we współpracy z Fundacją Medi3 i refundowany przez NFZ. Szczegóły na [medi3.pl](https://medi3.pl) lub przez [Kontakt](/kontakt).

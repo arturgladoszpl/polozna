@@ -18,22 +18,6 @@ export const site = {
     instagram: "https://www.instagram.com/poloznadlaciebie/",
     facebook: "https://www.facebook.com/polozna.net/",
   },
-  szkolaRodzenia: {
-    name: 'Szkoła rodzenia "Aktywni Rodzice"',
-    address: "ul. Zygmuntowska 3, Mielec",
-    addressAlt: "ul. Pisarka 16a, Mielec (dodatkowa lokalizacja - cykl NFZ)",
-  },
-  company: {
-    name: "MEDI3 Anna Plaskota-Gładosz",
-    seat: "ul. Leśna 3/1, 39-300 Mielec",
-    nip: "817-21-10-492",
-    regon: "365732654",
-  },
-  bank: {
-    recipient: "MEDI3 Anna Plaskota-Gładosz",
-    bankName: "mBank S.A.",
-    number: "16 1140 2004 0000 3002 7654 9694",
-  },
   medi3: {
     name: "Fundacja Medi3",
     url: "https://medi3.pl",
