@@ -8,16 +8,22 @@ import { url } from "../utils/url";
 
 const data = await getEntry("cennik", "uslugi");
 const { kategorie } = data.data;
+
+const formatPrice = (price: number | string, nfz?: boolean) => {
+  if (typeof price === "string") return price;
+  if (nfz && price === 0) return null;
+  return `${price} zł`;
+};
 ---
 
 <BaseLayout
   title="Oferta i cennik · Położna dla Ciebie"
-  description="Cennik usług: szkoła rodzenia, porada laktacyjna, zapis KTG, masaż w ciąży, wypożyczalnia laktatorów. Mielec."
+  description="Cennik usług: opieka okołoporodowa, porada laktacyjna, zapis KTG, szkoła rodzenia. Ten sam cennik co na medi3.pl."
 >
   <PageHero
     eyebrow="Usługi i ceny"
     title="Oferta i cennik"
-    subtitle="Poniżej aktualne ceny usług. Szkoła rodzenia realizowana z Fundacją Medi3 jest refundowana przez NFZ."
+    subtitle="Wspólny cennik z Fundacją Medi3 - te same ceny, co na medi3.pl. Szkoła rodzenia jest refundowana przez NFZ."
   />
 
   <section class="container-x py-12 sm:py-14 max-w-3xl">
@@ -35,13 +41,14 @@ const { kategorie } = data.data;
                   </div>
                   <div class="flex items-center justify-center sm:justify-end gap-3 shrink-0">
                     {p.nfz && <NfzBadge />}
-                    {typeof p.price === "number" ? (
-                      <span class="font-serif text-lg sm:text-xl text-salmon-400 tabular-nums">{p.price} zł</span>
-                    ) : p.price === "bezpłatnie" ? (
-                      <span class="text-xs text-green-600 dark:text-green-400 font-medium">bezpłatnie</span>
-                    ) : (
-                      <span class="font-serif text-lg sm:text-xl text-salmon-400">{p.price}</span>
-                    )}
+                    {(() => {
+                      const priceStr = formatPrice(p.price, p.nfz);
+                      return priceStr ? (
+                        <span class="font-serif text-lg sm:text-xl text-salmon-400 tabular-nums">{priceStr}</span>
+                      ) : (
+                        <span class="text-xs text-green-600 dark:text-green-400 font-medium">bezpłatnie</span>
+                      );
+                    })()}
                   </div>
                 </li>
               ))}
