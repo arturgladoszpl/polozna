@@ -4,63 +4,63 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* AKCENT: różowy #f43b84 */
-  --color-salmon-50:  #fff1f7;
-  --color-salmon-100: #ffe0ee;
-  --color-salmon-200: #fcc1da;
-  --color-salmon-300: #f996bd;
-  --color-salmon-400: #f76aa1;
-  --color-salmon-500: #f43b84;
-  --color-salmon-600: #db1f6a;
-  --color-salmon-700: #b21557;
-  --color-salmon-800: #8a1146;
-  --color-salmon-900: #5e0d31;
+  /* AKCENT: zielony #389860 */
+  --color-salmon-50:  #f1faf5;
+  --color-salmon-100: #e1f3e8;
+  --color-salmon-200: #c2e7d1;
+  --color-salmon-300: #96d3ae;
+  --color-salmon-400: #5fb384;
+  --color-salmon-500: #389860;
+  --color-salmon-600: #297a4a;
+  --color-salmon-700: #21613c;
+  --color-salmon-800: #1b4d31;
+  --color-salmon-900: #133a25;
 
-  /* Kolor akcentu logo */
-  --color-heart: #f487ae;
+  /* Kolor akcentu logo / głównego przycisku */
+  --color-heart: #4caf7a;
 
-  /* ACCENT łososiowy */
-  --color-peach-50:  #fff5f1;
-  --color-peach-100: #ffe6dc;
-  --color-peach-200: #ffcdb9;
-  --color-peach-300: #ffac8e;
-  --color-peach-400: #ff8a66;
-  --color-peach-500: #f9704a;
-  --color-peach-600: #e85630;
-  --color-peach-700: #c14223;
+  /* ACCENT: miętowo-szmaragdowy */
+  --color-peach-50:  #effcf9;
+  --color-peach-100: #cdf5ec;
+  --color-peach-200: #9de8da;
+  --color-peach-300: #67d2c0;
+  --color-peach-400: #3ab5a3;
+  --color-peach-500: #229886;
+  --color-peach-600: #187b6d;
+  --color-peach-700: #146258;
 
-  /* NAVY */
-  --color-navy-900: #0f1a3a;
-  --color-navy-800: #1e2e61;
-  --color-navy-700: #253876;
-  --color-navy-600: #2d4490;
-  --color-navy-500: #3b57b5;
-  --color-navy-400: #6b84cc;
-  --color-navy-300: #9fb2dd;
-  --color-navy-200: #c8d4ee;
-  --color-navy-100: #e4eaf6;
-  --color-navy-50:  #f0f4fc;
+  /* NAVY -> ciemna zieleń (tło trybu ciemnego) */
+  --color-navy-900: #071912;
+  --color-navy-800: #0e2a1e;
+  --color-navy-700: #143b29;
+  --color-navy-600: #1a4c35;
+  --color-navy-500: #2c6a49;
+  --color-navy-400: #5e9877;
+  --color-navy-300: #9dc4ac;
+  --color-navy-200: #cde3d5;
+  --color-navy-100: #e7f4ea;
+  --color-navy-50:  #f4faf6;
 
-  /* PURPLE */
-  --color-purple-900: #1a0a30;
-  --color-purple-800: #382052;
-  --color-purple-700: #4a2a6e;
-  --color-purple-600: #5d3589;
-  --color-purple-500: #7548a8;
-  --color-purple-400: #9b74c4;
-  --color-purple-300: #bfa2d8;
-  --color-purple-200: #d9c8ec;
-  --color-purple-100: #ede4f5;
-  --color-purple-50:  #f6f1fb;
+  /* PURPLE -> głęboka szmaragdowa zieleń (gradient trybu ciemnego) */
+  --color-purple-900: #051510;
+  --color-purple-800: #0b2416;
+  --color-purple-700: #123321;
+  --color-purple-600: #18432c;
+  --color-purple-500: #215939;
+  --color-purple-400: #4a8163;
+  --color-purple-300: #8ab89c;
+  --color-purple-200: #c9e2d2;
+  --color-purple-100: #e6f3ea;
+  --color-purple-50:  #f5fbf6;
 
-  /* Ciepły krem */
-  --color-cream-50:  #fffaf5;
-  --color-cream-100: #fdeef3;
-  --color-cream-200: #fbe0eb;
+  /* Biel z lekką zielenią */
+  --color-cream-50:  #ffffff;
+  --color-cream-100: #f1f9f3;
+  --color-cream-200: #e4f2e8;
 
-  /* Pudrowy róż */
-  --color-blush-100: #fde2eb;
-  --color-blush-200: #f9c8d8;
+  /* Jasna zieleń (blobs) */
+  --color-blush-100: #e2f2e6;
+  --color-blush-200: #c7e6d0;
 
   /* Zieleń NFZ */
   --color-sage-100: #e7eee4;
@@ -82,7 +82,7 @@
   body {
     background-color: var(--color-cream-50);
     background-image: none;
-    color: #3a1f30;
+    color: #16281c;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -93,7 +93,7 @@
     background-color: var(--color-navy-800);
     background-image: linear-gradient(135deg, var(--color-purple-800) 0%, var(--color-navy-800) 100%);
     background-attachment: fixed;
-    color: #e8eef8;
+    color: #e7f4ea;
   }
 
   h1, h2, h3, h4 {
@@ -111,13 +111,13 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  /* Przyciski- salmon zawsze */
+  /* Przyciski - zielone zawsze */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-heart px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-salmon-400 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-salmon-300 focus-visible:ring-offset-2;
     @apply dark:bg-heart/70 dark:hover:bg-heart/90;
   }
 
-  /* Ghost: jasny tryb = border salmon, ciemny = border white */
+  /* Ghost: jasny tryb = border zielony, ciemny = border biały */
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition;
     @apply border-salmon-200 bg-white/60 text-salmon-700 hover:bg-white hover:border-salmon-300;
