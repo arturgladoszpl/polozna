@@ -1,0 +1,16 @@
+---
+// Cloudflare Web Analytics – wczytywane tylko na publicznych adresach polozna.net (nie lokalnie,
+// nie na podglądach ani panelach). Bez plików cookies i bez danych osobowych – nie wymaga zgody w banerze.
+// Token witryny z panelu Cloudflare (Web Analytics → polozna.net → fragment JS) jest publiczny.
+const TOKEN = '276d3482b9b345a6880b6d67ab7f4e1c';
+const HOSTS = ['polozna.net', 'www.polozna.net'];
+---
+<script is:inline define:vars={{ TOKEN, HOSTS }}>
+  if (HOSTS.indexOf(location.hostname) !== -1) {
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: TOKEN }));
+    document.head.appendChild(s);
+  }
+</script>
