@@ -18,12 +18,8 @@ const cennikSchema = z.object({
   ),
 });
 
-// Cennik jest wspólny z medi3.pl - ten sam cennik, ta sama cena w obu miejscach.
-// Przy każdym builda strony pobieramy świeże dane z https://medi3.pl/cennik.json
-// (endpoint generowany z src/content/cennik/uslugi.yaml w repo medi3).
-// Jeśli medi3.pl jest niedostępne w momencie builda (np. brak internetu lokalnie,
-// serwer chwilowo padł), używamy lokalnej kopii zapasowej, żeby build się nie wysypał.
-const MEDI3_CENNIK_URL = process.env.MEDI3_CENNIK_URL ?? 'https://medi3.pl/cennik.json';
+// Kopia na wypadek awarii. Strona odświeża ceny również przy otwarciu.
+const MEDI3_CENNIK_URL = process.env.MEDI3_CENNIK_URL ?? 'https://portal.medi3.pl/api/cennik';
 
 const cennik = defineCollection({
   loader: async () => {

@@ -27,7 +27,7 @@ const formatPrice = (price: number | string, nfz?: boolean) => {
   />
 
   <section class="container-x py-12 sm:py-14 max-w-3xl">
-    <div class="space-y-10">
+    <div id="live-prices" class="space-y-10">
       {kategorie.map((kat) => (
         <div>
           <h2 class="font-serif text-2xl text-salmon-800 dark:text-white/80 tracking-tight mb-1 text-center md:text-left">{kat.nazwa}</h2>
@@ -58,6 +58,54 @@ const formatPrice = (price: number | string, nfz?: boolean) => {
       ))}
     </div>
 
+    <p id="price-warning" hidden role="status">Nie udało się odświeżyć cen. Poniżej kopia cennika – aktualną kwotę potwierdź w rejestracji.</p>
+    <template id="price-group">
+      <div>
+        <h2 class="font-serif text-2xl text-salmon-800 dark:text-white/80 tracking-tight mb-1 text-center md:text-left"></h2>
+        <div class="mt-4 rounded-3xl overflow-hidden border bg-white border-salmon-100 dark:border-white/10 dark:bg-white/5">
+          <ul class="divide-y divide-salmon-100 dark:divide-white/10"></ul>
+        </div>
+      </div>
+    </template>
+    <template id="price-item">
+      <li class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 px-5 sm:px-6 py-4 hover:bg-salmon-50 dark:hover:bg-white/5 transition group text-center sm:text-left">
+        <span data-name class="text-salmon-800 dark:text-navy-100"></span>
+        <div class="flex items-center justify-center sm:justify-end gap-3 shrink-0">
+          <div data-nfz><NfzBadge /></div>
+          <span data-price class="font-serif text-lg sm:text-xl text-salmon-400 tabular-nums"></span>
+          <span data-free class="text-xs text-green-600 dark:text-green-400 font-medium">bezpłatnie</span>
+        </div>
+      </li>
+    </template>
+    <script is:inline>
+      // Wspólne ceny z panelu POS. Statyczna kopia pozostaje dostępna w razie awarii.
+      (async () => {
+        try {
+          const res = await fetch('https://portal.medi3.pl/api/cennik', { cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(8000) });
+          if (!res.ok) throw Error();
+          const { kategorie } = await res.json();
+          if (!kategorie?.length) throw Error();
+          const fragment = document.createDocumentFragment();
+          for (const group of kategorie) {
+            const block = document.getElementById('price-group').content.cloneNode(true);
+            block.querySelector('h2').textContent = group.nazwa;
+            for (const p of group.pozycje) {
+              const row = document.getElementById('price-item').content.cloneNode(true);
+              row.querySelector('[data-name]').textContent = p.name;
+              if (!p.nfz) row.querySelector('[data-nfz]').remove();
+              if (p.nfz && p.price === 0) row.querySelector('[data-price]').remove();
+              else {
+                row.querySelector('[data-free]').remove();
+                row.querySelector('[data-price]').textContent = typeof p.price === 'number' ? p.price.toLocaleString('pl-PL',{minimumFractionDigits:Number.isInteger(p.price)?0:2})+' zł' : p.price;
+              }
+              block.querySelector('ul').append(row);
+            }
+            fragment.append(block);
+          }
+          document.getElementById('live-prices').replaceChildren(fragment);
+        } catch { document.getElementById('price-warning').hidden = false; }
+      })();
+    </script>
     <div class="mt-8 text-center md:text-left">
       <p class="text-sm text-salmon-800/60 dark:text-navy-400">
         W razie pytań zadzwoń: <a href={`tel:${site.phoneTel}`} class="text-salmon-600 hover:text-salmon-700 underline underline-offset-4 transition">{site.phone}</a>
